@@ -4,14 +4,14 @@
 
 &apos; novelibre-tools - OpenOffice macro module for formatting novelibre export
 &apos;
-&apos; Copyright (c) 2024 Peter Triesberger
+&apos; Copyright (c) 2025 Peter Triesberger
 &apos; Published under the MIT License (https://opensource.org/licenses/mit-license.php)
 
 sub to_blank_lines
 &apos; ----------------------------------------------------------------------
 &apos; Replace section dividers with blank lines
 &apos; 
-&apos; Replace the three-lines &quot;* * *&quot; section dividers with a single blank line. 
+&apos; Replace each three-line &quot;* * *&quot; section divider with a single blank line. 
 &apos; Change the style of the scene-dividing paragraphs
 &apos; from Heading 4 to Text body indent.
 &apos; ----------------------------------------------------------------------
@@ -169,11 +169,10 @@ end sub
 
 sub insert_section_divider
 &apos; ----------------------------------------------------------------------
-&apos; Replace section dividers with blank lines
-&apos; 
-&apos; Replace the three-lines &quot;* * *&quot; section dividers with a single blank line. 
-&apos; Change the style of the scene-dividing paragraphs
-&apos; from Heading 4 to Text body indent.
+&apos; Insert a novelibre section divider
+&apos;
+&apos; Insert a &quot;* * *&quot; section divider at the cursor position.
+&apos; Change the style of the scene-dividing paragraph to Heading 4.
 &apos; ----------------------------------------------------------------------
 dim pStyles
 dim document   as object
