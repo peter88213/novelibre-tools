@@ -9,9 +9,10 @@
 
 sub to_blank_lines
 &apos; ----------------------------------------------------------------------
-&apos; Replace section dividers with blank lines
+&apos; Replace novelibre section dividers with blank lines
 &apos; 
-&apos; Replace each three-line &quot;* * *&quot; section divider with a single blank line. 
+&apos; Replace each three-line-high &quot;* * *&quot; section divider
+&apos; with a single blank line. 
 &apos; Change the style of the scene-dividing paragraphs
 &apos; from Heading 4 to Text body indent.
 &apos; ----------------------------------------------------------------------
@@ -25,7 +26,7 @@ pStyles = ThisComponent.StyleFamilies.getByName(&quot;ParagraphStyles&quot;)
 document   = ThisComponent.CurrentController.Frame
 dispatcher = createUnoService(&quot;com.sun.star.frame.DispatchHelper&quot;)
 
-&apos; Save cursor position.
+&apos; Save the cursor position.
 oViewCursor = ThisComponent.CurrentController().getViewCursor()
 oSaveCursor = ThisComponent.Text.createTextCursorByRange(oViewCursor)
 
@@ -162,7 +163,7 @@ args3(10).Value = &quot;#&quot;
 args3(17).Value = 1
 dispatcher.executeDispatch(document, &quot;.uno:ExecuteSearch&quot;, &quot;&quot;, 0, args3())
 
-&apos; Restore cursor position.
+&apos; Restore the cursor position.
 oViewCursor.gotoRange(oSaveCursor,False)
 
 end sub
@@ -171,24 +172,51 @@ sub insert_section_divider
 &apos; ----------------------------------------------------------------------
 &apos; Insert a novelibre section divider
 &apos;
-&apos; Insert a &quot;* * *&quot; section divider at the cursor position.
-&apos; Change the style of the scene-dividing paragraph to Heading 4.
+&apos; Insert a blank paragraph at the cursor position if necessary.
+&apos; Insert a &quot;* * *&quot; section divider.
+&apos; Change the style of the section-dividing paragraph to &quot;Heading 4&quot;.
 &apos; ----------------------------------------------------------------------
 dim pStyles
 dim document   as object
 dim dispatcher as object
+dim oViewCursor as object
+dim oTextCursor as object
 
 pStyles = ThisComponent.StyleFamilies.getByName(&quot;ParagraphStyles&quot;)
 document   = ThisComponent.CurrentController.Frame
 dispatcher = createUnoService(&quot;com.sun.star.frame.DispatchHelper&quot;)
 
-&apos; Insert the three-star section divider. 
+&apos; Create a text cursor to define the section boundary.
+oViewCursor = ThisComponent.CurrentController().getViewCursor()
+oTextCursor = ThisComponent.Text.createTextCursorByRange(oViewCursor)
+
+&apos; Find out whether the section boundary is already on a blank line.
+
+If not oTextCursor.isStartOfParagraph() Then 
+	&apos; Insert a paragraph break before the section boundary.
+	dispatcher.executeDispatch(document, &quot;.uno:InsertPara&quot;, &quot;&quot;, 0, Array())
+End If
+
+If not oTextCursor.isEndOfParagraph() Then
+	&apos; Insert a paragraph break after the section boundary.
+	dispatcher.executeDispatch(document, &quot;.uno:InsertPara&quot;, &quot;&quot;, 0, Array())
+	
+	&apos; Go back to the section boundary. 
+	dim args3(1) as new com.sun.star.beans.PropertyValue
+	args3(0).Name = &quot;Count&quot;
+	args3(0).Value = 1
+	args3(1).Name = &quot;Select&quot;
+	args3(1).Value = false
+	dispatcher.executeDispatch(document, &quot;.uno:GoUp&quot;, &quot;&quot;, 0, args3())
+End If
+
+&apos; Insert the three-asterisks section divider at the section boundary. 
 dim args1(0) as new com.sun.star.beans.PropertyValue
 args1(0).Name = &quot;Text&quot;
 args1(0).Value = &quot;* * *&quot;
 dispatcher.executeDispatch(document, &quot;.uno:InsertText&quot;, &quot;&quot;, 0, args1())
 
-&apos; Apply the &quot;Heading 4&quot; paragraph style.
+&apos; Apply the &quot;Heading 4&quot; paragraph style to the section divider.
 dim args2(1) as new com.sun.star.beans.PropertyValue
 args2(0).Name = &quot;Template&quot;
 args2(0).Value = pStyles.getByName(&quot;Heading 4&quot;).DisplayName
@@ -196,5 +224,9 @@ args2(1).Name = &quot;Family&quot;
 args2(1).Value = 2
 dispatcher.executeDispatch(document, &quot;.uno:StyleApply&quot;, &quot;&quot;, 0, args2())
 
+
 end sub
+
+
+
 </script:module>

@@ -26,7 +26,7 @@ The use of the macros with other text documents may have undesirable side effect
 
 ![Screenshot](docs/Screenshots/format_menu01.png)
 
-This will replace the three-line "* * *" section dividers
+This will replace the three-line `* * *` section dividers
 with single blank lines. The style of the scene-dividing
 lines will be changed from  _Heading 4_  to  _Text body indent_.
 
@@ -39,12 +39,15 @@ Optional command: **Tools > Add-Ons > novelibre-tools > Replace section dividers
 
 ![Screenshot](docs/Screenshots/insert_menu01.png)
 
-This will insert a "\* \* \*" section divider, and 
+This will insert a `* * *` section divider, and 
 apply the _Heading 4_ paragraph style. 
 
-**Note:** Before calling this command, 
-make sure the cursor is on a blank line.
+---
 
+**Note:** If the cursor is not on a blank line, the macro will insert one 
+to ensure that the section divider is in its own paragraph.
+
+---
 
 Optional command: **Tools > Add-Ons > novelibre-tools > \* \* \* Insert section divider**
 
@@ -52,7 +55,7 @@ Optional command: **Tools > Add-Ons > novelibre-tools > \* \* \* Insert section 
 
 ## Download and install
 
-[Download extension](https://raw.githubusercontent.com/peter88213/novelibre-tools/main/dist/novelibre-tools-0.4.0.oxt)
+[Download extension](https://raw.githubusercontent.com/peter88213/novelibre-tools/main/dist/novelibre-tools-0.5.0.oxt)
 
 * Installation right at download, by double-clicking on the downloaded file, or via the OpenOffice/LibreOffice Extension Manager.
 
