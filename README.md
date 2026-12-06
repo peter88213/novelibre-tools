@@ -1,4 +1,4 @@
-# ![novelibre](docs/img/novelibre.png)
+[![novelibre](docs/img/novelibre.png)](https://peter88213.github.io/novelibre-en/)
 
 OpenOffice/LibreOffice extension with tools for processing text documents in connection with 
 [novelibre](https://peter88213.github.io/novelibre-en).
