@@ -1,7 +1,7 @@
 # novelibre-tools
 
 OpenOffice/LibreOffice extension with tools for processing text documents in connection with 
-[novelibre](https://github.com/peter88213/novelibre).
+[novelibre](https://peter88213.github.io/novelibre-en).
 
 
 This extension adds menu entries to the **Format** and **Insert** menus of OpenOffice/LibreOffice *Writer*.
