@@ -2,9 +2,7 @@
 
 ---
 
-# [![novelibre](docs/img/nLogo32.png)](https://peter88213.github.io/novelibre-en/) novelibre-tools
-
-OpenOffice/LibreOffice extension with tools for processing text documents in connection with 
+Convenience functions for processing text documents in connection with 
 [novelibre](https://peter88213.github.io/novelibre-en).
 
 
